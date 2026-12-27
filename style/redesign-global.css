@@ -1,0 +1,137 @@
+/* A Baker's Confession — signature studio design system */
+:root {
+ --abc-ink:#30221f; --abc-wine:#633b3c; --abc-rose:#b87970; --abc-sage:#8a9180;
+ --abc-paper:#fbf8f2; --abc-cream:#f1ebe2; --abc-white:#fffdf9;
+ --abc-muted:#776b65; --abc-line:#e4d9ce; --abc-serif:"Cormorant Garamond",Georgia,serif;
+ --abc-sans:"DM Sans",Arial,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--abc-white);color:var(--abc-ink);font-family:var(--abc-sans)}
+a{transition:color .2s ease,background .2s ease,border-color .2s ease}
+header{background:rgba(255,253,249,.96);border-bottom:1px solid var(--abc-line);backdrop-filter:blur(12px)}
+header .logo img{max-height:62px;width:auto}
+header nav a{font-size:10px;letter-spacing:1.8px;font-weight:600;color:var(--abc-ink);border-color:transparent}
+header nav a:hover,header nav a.active{color:var(--abc-wine);border-color:var(--abc-rose)}
+h1,h2,h3,h4,.hp-title h3,.con-details h3,.q-title{font-family:var(--abc-serif);font-weight:500;letter-spacing:-.025em;color:var(--abc-ink);text-transform:none}
+h1,.hp-title h3{font-size:clamp(42px,5.6vw,76px);line-height:1.02}
+h2{font-size:clamp(34px,4vw,54px);line-height:1.08}
+h3{font-size:clamp(25px,3vw,36px)}
+p,li{line-height:1.85}
+p{color:var(--abc-muted)}
+main{padding-bottom:80px}
+.hp-title{margin:64px auto 48px}
+.hp-title h1,.hp-title h3{margin:0}
+.outline-btn,.primary-btn,.secondary-btn,.contact-btn,button[data-abc-allow]{
+ border-radius:0!important;letter-spacing:1.5px;text-transform:uppercase;font-size:10px;
+ font-weight:700;padding:16px 25px;transition:all .25s ease
+}
+.outline-btn,.primary-btn,.contact-btn{background:var(--abc-wine);border:1px solid var(--abc-wine);color:#fff}
+.outline-btn:hover,.primary-btn:hover,.contact-btn:hover{background:var(--abc-ink);border-color:var(--abc-ink);color:#fff}
+.secondary-btn{background:transparent;border:1px solid var(--abc-wine);color:var(--abc-wine)}
+.secondary-btn:hover{background:var(--abc-wine);color:white}
+.cards{border-radius:0!important;box-shadow:none!important}
+img{border-radius:0}
+.about-section,.steps-section,.pkg,.gallery-section,.testimonial-section,.contact-section{max-width:1320px;margin-left:auto;margin-right:auto}
+.about-section{margin-top:110px}
+.about-section h2,.pkg>h3,.steps-section h3{font-size:clamp(38px,4.5vw,58px)}
+.about-section .about-box{background:var(--abc-cream);border:0;padding:clamp(24px,5vw,68px);gap:44px;align-items:center}
+.about-box .cards{background:var(--abc-white);padding:10px;transform:rotate(-2deg);right:0}
+.about-box img{max-width:100%;object-fit:cover}
+.about-content{padding:20px 12px}
+.about-content p{font-size:15px;line-height:1.95}
+.q-title{font-size:clamp(32px,4vw,48px);color:var(--abc-wine)}
+.display-section{margin:100px auto 0;max-width:1440px}
+.display-section img{width:100%;object-fit:cover}
+.steps-section{margin-top:120px;padding:0 30px}
+.step-container{gap:20px!important}
+.step-container>div{background:var(--abc-paper);border:1px solid var(--abc-line);padding:28px;gap:24px;align-items:center}
+.step-container img{width:90px;height:90px;object-fit:contain}
+.step-div h3{font-family:var(--abc-sans);font-size:10px;letter-spacing:2px;color:var(--abc-rose)}
+.step-title{font-family:var(--abc-serif);font-size:26px;color:var(--abc-ink)}
+.step-text{font-size:14px;color:var(--abc-muted);line-height:1.8}
+.pkg{margin-top:120px;padding:0 28px}
+.pkg>h3{text-align:center;margin-bottom:52px}
+.pkg>div{align-items:stretch;gap:24px}
+.pkg-div{background:var(--abc-paper);border:1px solid var(--abc-line);padding:0 0 28px;gap:16px!important;flex:1;min-width:0}
+.pkg-div .title{padding:26px 26px 0;display:flex;flex-direction:column;gap:4px}
+.pkg-div .royal{font-family:var(--abc-sans);font-size:10px;letter-spacing:2px;color:var(--abc-rose)}
+.pkg-div .opulence{font-family:var(--abc-serif);font-size:34px;color:var(--abc-ink)}
+.pkg-div>img{width:100%;height:320px;object-fit:cover}
+.pkg-text,.pkg-price,.pkg-div>a{margin-left:26px;margin-right:26px}
+.pkg-text{line-height:1.8;flex:1}
+.pkg-div>a .outline-btn{width:100%}
+.gallery-section{margin-top:120px}
+.gallery-section .cards{padding:0;border:0;background:transparent;min-width:0;flex:1}
+.gallery-section .cards img{width:100%;height:340px;object-fit:cover}
+.gallery-section .cards:hover{transform:translateY(-4px)}
+.testimonial-section{margin-top:110px;padding:80px 28px;background:var(--abc-paper);max-width:none}
+.testimonial-section .w-900{max-width:1050px}
+.test-card .tm-outline,.test-card2 .tm-outline{width:auto;border:1px solid var(--abc-line);border-radius:0;padding:34px;background:var(--abc-white);box-shadow:none;color:var(--abc-muted);font-family:var(--abc-serif);font-size:21px;line-height:1.6;font-style:italic}
+.contact-section{margin-top:120px;margin-bottom:110px;gap:54px}
+.con-details h3{font-size:clamp(40px,5vw,60px)}
+.con-details span{color:var(--abc-muted);line-height:1.9}
+.con-form,.contact-form{border:1px solid var(--abc-line);border-radius:0;box-shadow:none;background:var(--abc-white);padding:28px}
+.contactus-section{max-width:1240px;margin:0 auto 100px;padding:0 28px}
+.contactus-section>p{max-width:660px;margin:0 auto 48px;text-align:center;font-size:16px}
+.contactus-section .hp-title{margin-top:75px}
+.contact-page-container{align-items:stretch}
+.contact-page-container>div:first-child{flex:1;min-width:0}
+.contact-page-container .conimage-container{height:100%;min-height:500px}
+.contact-page-container .conimage-container img{min-width:0;width:100%;height:100%;object-fit:cover}
+.abc-embed-notice{background:var(--abc-paper);border:1px solid var(--abc-line);padding:24px;color:var(--abc-ink);line-height:1.8}
+.abc-embed-notice p{margin:8px 0 16px}
+.abc-embed-notice a{color:var(--abc-wine)}
+.menu__sec,.menu_sec,.menu-sections{margin:70px auto;padding:36px;background:var(--abc-paper);border:1px solid var(--abc-line)}
+.topblock{background:var(--abc-cream);padding:clamp(24px,5vw,56px)}
+.menu-txt h2{font-family:var(--abc-serif);font-size:32px;letter-spacing:0;text-transform:none;color:var(--abc-wine)}
+.menu-txt ul li{letter-spacing:.4px;line-height:2}
+.w-960 p,.w-900 p{line-height:1.95}
+.aboutme{max-width:1100px;margin:0 auto}
+.about-container{align-items:flex-start;gap:42px}
+.about-container .cards{flex:0 0 305px}
+.about-container .prof img{width:100%;height:auto;object-fit:cover}
+.about-content p{font-size:15px}
+.footer{background:var(--abc-ink);color:#fff;margin-top:90px}
+.footer p,.footer a{color:#eee5dc}
+.foot-top{background:var(--abc-wine);color:#fff;flex-wrap:wrap}
+.footer .f-logo a{color:#fff}
+.footer .f-gap li a{color:#eee5dc}
+.float-icon{background:var(--abc-wine);border-color:var(--abc-wine);box-shadow:none}
+:focus-visible{outline:2px solid var(--abc-rose);outline-offset:4px}
+@media(max-width:999px){
+ header{padding:0}
+ header .logo{background:var(--abc-white)}
+ header.mobside-open{background:var(--abc-white)}
+ header.mobside-open nav{background:var(--abc-white)}
+ .about-section{margin-top:75px}
+ .about-section .about-box{padding:28px}
+ .about-container{flex-direction:column;align-items:center}
+ .about-container .cards{flex-basis:auto}
+ .about-content{padding:10px 0}
+ .contact-page-container{flex-direction:column}
+ .contact-page-container .conimage-container{min-height:300px}
+}
+@media(max-width:580px){
+ .hp-title{margin:54px auto 32px}
+ h1,.hp-title h3{font-size:42px}
+ .about-section,.steps-section,.pkg,.gallery-section{margin-top:76px}
+ .about-section .about-box{padding:18px}
+ .steps-section{padding:0 16px}
+ .step-container>div{padding:20px;gap:14px;align-items:flex-start}
+ .step-container img{width:68px;height:68px}
+ .pkg{padding:0 16px}
+ .pkg>div{gap:24px}
+ .pkg-div{width:100%}
+ .pkg-div>img{height:270px}
+ .gallery-section .d-flex{overflow-x:auto}
+ .gallery-section .cards{flex:0 0 82%}
+ .gallery-section .cards img{height:270px}
+ .testimonial-section{margin:70px -16px 0;padding:48px 16px}
+ .contact-section{margin:70px 16px}
+ .contactus-section{padding:0 16px}
+ .contact-page-container .conimage-container{min-height:220px}
+ .con-form,.contact-form{padding:18px}
+ .menu__sec,.menu_sec,.menu-sections{padding:20px;margin:36px auto}
+ .foot-top{gap:14px;padding:20px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
