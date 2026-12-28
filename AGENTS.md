@@ -9,6 +9,9 @@ The owner can request changes in plain English and attach photos. Handle changes
 - Packages: package.html; package summaries and starting prices also appear on index.html. Keep relevant summaries consistent.
 - Intimate weddings: intimate-weddings.html; testimonial.html is a compatibility copy. Keep both in sync. Six supplied photos are in images/intimate-weddings/.
 - Newsletter: homepage #newsletter reuses consent-loaded MailerLite form 6CSMEg. js/newsletter.js improves its labels and adds the brochure link on success; do not replace its provider submission flow.
+- Contact hub: contact.html links to wedding-enquiry.html, general-enquiry.html and faqs.html. Wedding enquiry preserves Tally form mO4r4g. The separate general form awaits Tally connection; use GENERAL-ENQUIRY-FORM.md as the creation brief, then replace the temporary email contact block with a consent-managed embed. Never substitute another business’s form.
+- Blog: blog.html is an empty editorial index ready for owner-supplied posts.
+- Gallery: gallery.html preserves the supplied wedding-photo order. js/gallery.js shows one hash-linked category at a time. Keep the grid in row-major order.
 - Menu: menu.html. It contains flavour categories, descriptions, and photographs.
 - Photos: images/ and its subfolders. Store new photos here, use descriptive filenames and alt text, and update the relevant HTML references.
 - Package brochure: packages/pdf/Wedding-Package-2025.pdf. Flag when a requested package change also requires a brochure update; do not silently leave conflicting prices.

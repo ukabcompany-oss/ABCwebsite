@@ -2,7 +2,7 @@
 // Page names remain visible at every viewport width; no collapsed menu.
 document.querySelectorAll('#ep-nav a').forEach(a=>{
  const normalize=p=>p.replace(/\.html$/,'').replace(/\/$/,'');
- const current=location.pathname==='/testimonial'?'/intimate-weddings':location.pathname;
+ const current=location.pathname==='/testimonial'?'/intimate-weddings':/^\/(wedding-enquiry|general-enquiry|faqs)(\.html)?$/.test(location.pathname)?'/contact':location.pathname;
  if(normalize(a.pathname)===normalize(current))a.setAttribute('aria-current','page');
 });
 function enlargeImage(img) {

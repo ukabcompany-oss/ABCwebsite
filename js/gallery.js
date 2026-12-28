@@ -1,4 +1,18 @@
 (() => {
+  const categories = [...document.querySelectorAll('.ep-gallery-categories a')];
+  const sections = [...document.querySelectorAll('.ep-gallery-section')];
+  const selectCategory = () => {
+    const selected = categories.find(link => link.hash === location.hash) || categories[0];
+    sections.forEach(section => { section.hidden = '#' + section.id !== selected.hash; });
+    categories.forEach(link => {
+      if (link === selected) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  };
+  if (categories.length) {
+    selectCategory();
+    window.addEventListener('hashchange', selectCategory);
+  }
   const dialog = document.querySelector('.ep-photo-dialog');
   if (!dialog || !dialog.showModal) return;
   const image = dialog.querySelector('img');
