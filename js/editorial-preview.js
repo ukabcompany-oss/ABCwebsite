@@ -33,7 +33,7 @@ function closeEnlargedImage() {
   document.body.style.overflow = "auto"; // Enable scrolling
 }
 
-// Play the silent hero once; native video retains its final frame.
+// Repeat the silent hero for a total of 20 seconds of playback, with no replay action.
 (()=>{
  const video=document.querySelector('.ep-hero-video');
  const controls=document.querySelector('.ep-hero-controls');
@@ -41,29 +41,37 @@ function closeEnlargedImage() {
  const button=controls.querySelector('[data-hero-playback]');
  if(!button)return;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let completed=0,finished=false;
  video.muted=true;
  const sync=()=>{
-  if(video.error)return;
-  button.textContent=video.ended?'Replay video':video.paused?'Play video':'Pause video';
+  controls.hidden=finished||Boolean(video.error);
+  button.textContent=video.paused?'Play animation':'Pause animation';
  };
+ const finish=()=>{finished=true;video.pause();sync();};
  const play=()=>{
-  if(video.error)return;
+  if(video.error||finished)return;
   if(!video.getAttribute('src'))video.src=video.dataset.src;
-  if(video.ended)video.currentTime=0;
   video.play().catch(sync);
  };
- button.addEventListener('click',()=>{if(video.paused||video.ended)play();else video.pause();});
- ['play','pause','ended'].forEach(event=>video.addEventListener(event,sync));
- video.addEventListener('error',()=>{
-  video.hidden=true;
-  button.textContent='Video unavailable';
-  button.disabled=true;
+ button.addEventListener('click',()=>{if(video.paused)play();else video.pause();});
+ ['play','pause'].forEach(event=>video.addEventListener(event,sync));
+ video.addEventListener('timeupdate',()=>{
+  if(!finished&&completed+video.currentTime>=20){
+   video.currentTime=Math.max(0,20-completed);
+   finish();
+  }
  });
+ video.addEventListener('ended',()=>{
+  if(finished)return;
+  completed+=video.currentTime;
+  if(completed>=20)finish();
+  else{video.currentTime=0;play();}
+ });
+ video.addEventListener('error',()=>{video.hidden=true;controls.hidden=true;});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)video.pause();});
  reduced.addEventListener('change',()=>{if(reduced.matches)video.pause();});
- controls.hidden=false;
  sync();
- // Delay the source itself so reduced-motion/data-saving visitors only load the poster.
+ // Reduced-motion/data-saving visitors receive the poster until they choose to play.
  if(!reduced.matches&&!navigator.connection?.saveData&&!document.hidden)play();
 })();
 

@@ -85,17 +85,15 @@ test('reduced motion leaves story text and images fully visible without scroll e
  assert.equal(s.classes.size,0);assert.equal(s.storyStyle.size,0);
 });
 
-test('uses the selected images and preserves remaining content after collection removal',()=>{
+test('single founder portrait and new packages photograph retain scroll hooks',()=>{
  const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
- const before=execFileSync('git',['show','cea76e70df1af3adde18ada5c3ea73b448afb019:index.html'],{cwd:root,encoding:'utf8'})
-  .replace(/<section class="ep-collection ep-wrap">[\s\S]*?<\/section>\n/,'');
- const expected=['story-left.webp','story-right.webp','packages-backdrop.webp','enquiry-backdrop.webp'];
- for(const name of expected){assert.equal(html.split('/images/index/'+name).length-1,1);assert.ok(fs.existsSync(path.join(root,'images/index',name)));}
+ for(const name of ['story-left.webp','packages-gold-wedding.webp','enquiry-backdrop.webp']){
+  assert.equal(html.split('/images/index/'+name).length-1,1);
+  assert.ok(fs.existsSync(path.join(root,'images/index',name)));
+ }
+ assert.doesNotMatch(html,/story-right.webp|DISCOVER THE ARTISTRY|Replay video|ep-collection/);
+ assert.match(html,/ep-scene-portrait/);
+ assert.match(html,/ep-approach-enquire" href="\/contact"/);
  assert.equal((html.match(/data-scroll-backdrop/g)||[]).length,3);
- const text=s=>s.replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
- assert.equal(text(html),text(before));
- const links=s=>[...s.matchAll(/href="([^"]+)"/g)].map(m=>m[1]);
- assert.deepEqual(links(html),links(before));
- const hero=s=>s.slice(s.indexOf('<section class="ep-hero"'),s.indexOf('<section class="ep-story'));
- assert.equal(hero(html),hero(before));
+ assert.match(html,/data-story-parallax/);
 });
