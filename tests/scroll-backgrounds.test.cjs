@@ -85,9 +85,10 @@ test('reduced motion leaves story text and images fully visible without scroll e
  assert.equal(s.classes.size,0);assert.equal(s.storyStyle.size,0);
 });
 
-test('uses the four selected images without changing text, links or hero markup',()=>{
+test('uses the selected images and preserves remaining content after collection removal',()=>{
  const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
- const before=execFileSync('git',['show','cea76e70df1af3adde18ada5c3ea73b448afb019:index.html'],{cwd:root,encoding:'utf8'});
+ const before=execFileSync('git',['show','cea76e70df1af3adde18ada5c3ea73b448afb019:index.html'],{cwd:root,encoding:'utf8'})
+  .replace(/<section class="ep-collection ep-wrap">[\s\S]*?<\/section>\n/,'');
  const expected=['story-left.webp','story-right.webp','packages-backdrop.webp','enquiry-backdrop.webp'];
  for(const name of expected){assert.equal(html.split('/images/index/'+name).length-1,1);assert.ok(fs.existsSync(path.join(root,'images/index',name)));}
  assert.equal((html.match(/data-scroll-backdrop/g)||[]).length,3);
