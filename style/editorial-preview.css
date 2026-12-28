@@ -85,6 +85,14 @@
  .ep-feature.ep-scroll-backdrop:after{background:#0b1016b3}
 }
 @media(prefers-reduced-motion:reduce){.ep-scroll-backdrop .ep-scene{transform:none;transition:none;will-change:auto}.ep-scroll-backdrop.ep-backdrop-pending .ep-scene{opacity:1}}
+/* Meet Janu is scrubbed by scroll position, rather than a timed entrance. */
+.ep-story-parallax-active .ep-scene{inset:-140px 0;opacity:var(--ep-story-image,1);clip-path:inset(0 0 calc((1 - var(--ep-story-image,1))*32%) 0);transition:none}
+.ep-story-parallax-active .ep-story-layout>div:first-child{opacity:var(--ep-story-heading,1);transform:translateY(calc((1 - var(--ep-story-heading,1))*28px))}
+.ep-story-parallax-active .ep-story-copy>p:first-child{opacity:var(--ep-story-first,1);transform:translateY(calc((1 - var(--ep-story-first,1))*24px))}
+.ep-story-parallax-active .ep-story-copy>p:nth-child(2){opacity:var(--ep-story-second,1);transform:translateY(calc((1 - var(--ep-story-second,1))*24px))}
+.ep-story-parallax-active .ep-story-copy>.ep-text-link{opacity:var(--ep-story-link,1);transform:translateY(calc((1 - var(--ep-story-link,1))*20px))}
+.ep-story-parallax-active:focus-within .ep-story-layout>div:first-child,.ep-story-parallax-active:focus-within .ep-story-copy>*{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.ep-story-parallax-active .ep-story-layout>div:first-child,.ep-story-parallax-active .ep-story-copy>*{opacity:1;transform:none}.ep-story-parallax-active .ep-scene{opacity:1;clip-path:none}}
 @media(max-width:1000px){.ep-header #ep-nav a{font-size:14px}}
 @media(max-width:650px){
  .ep-home .ep-hero{height:auto;min-height:570px;max-height:none;padding:62px 0 54px}

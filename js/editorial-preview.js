@@ -71,7 +71,7 @@ function closeEnlargedImage() {
 (()=>{
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  if(reduced.matches||!('IntersectionObserver' in window))return;
- const targets=Array.from(document.querySelectorAll('.ep-story-layout > div,.ep-section-head,.ep-cake-card,.ep-feature > div,.ep-process-grid article,.ep-quote .ep-wrap,.ep-enquire .ep-wrap'));
+ const targets=Array.from(document.querySelectorAll('.ep-story:not([data-story-parallax]) .ep-story-layout > div,.ep-section-head,.ep-cake-card,.ep-feature > div,.ep-process-grid article,.ep-quote .ep-wrap,.ep-enquire .ep-wrap'));
  const observer=new IntersectionObserver(entries=>{
   entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('ep-is-visible');observer.unobserve(entry.target);}});
  },{threshold:.08,rootMargin:'0px 0px -24px 0px'});
@@ -91,8 +91,18 @@ function closeEnlargedImage() {
   visible.forEach(section=>{
    const rect=section.getBoundingClientRect();
    const progress=(innerHeight-rect.top)/(innerHeight+rect.height);
-   const offset=Math.max(-32,Math.min(32,(progress-.5)*64));
+   const story=section.hasAttribute('data-story-parallax');
+   const offset=story?Math.max(-120,Math.min(120,(innerHeight/2-rect.top-rect.height/2)*.3)):Math.max(-32,Math.min(32,(progress-.5)*64));
    section.querySelector('.ep-scene').style.setProperty('--ep-parallax-y',`${offset.toFixed(2)}px`);
+   if(story){
+    const entry=(innerHeight-rect.top)/(Math.min(rect.height,innerHeight)*1.15);
+    const stage=(start,duration)=>Math.max(0,Math.min(1,(entry-start)/duration)).toFixed(3);
+    section.style.setProperty('--ep-story-image',stage(0,.85));
+    section.style.setProperty('--ep-story-heading',stage(.08,.50));
+    section.style.setProperty('--ep-story-first',stage(.20,.50));
+    section.style.setProperty('--ep-story-second',stage(.32,.50));
+    section.style.setProperty('--ep-story-link',stage(.44,.50));
+   }
   });
  };
  const schedule=()=>{if(visible.size&&!frame&&!reduced.matches)frame=requestAnimationFrame(update);};
@@ -104,6 +114,7 @@ function closeEnlargedImage() {
   schedule();
  },{rootMargin:'100px 0px'});
  sections.forEach(section=>{
+  if(section.hasAttribute('data-story-parallax'))section.classList.add('ep-story-parallax-active');
   if(section.getBoundingClientRect().top>=innerHeight)section.classList.add('ep-backdrop-pending');
   observer.observe(section);
  });
@@ -117,7 +128,9 @@ function closeEnlargedImage() {
   window.removeEventListener('resize',schedule);
   sections.forEach(section=>{
    section.classList.remove('ep-backdrop-pending');
+   section.classList.remove('ep-story-parallax-active');
    section.querySelector('.ep-scene').style.removeProperty('--ep-parallax-y');
+   ['image','heading','first','second','link'].forEach(name=>section.style.removeProperty(`--ep-story-${name}`));
   });
  });
 })();
