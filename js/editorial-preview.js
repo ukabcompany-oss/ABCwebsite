@@ -78,3 +78,46 @@ function closeEnlargedImage() {
  targets.forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('ep-reveal-pending');observer.observe(el);}});
  reduced.addEventListener('change',()=>{if(reduced.matches){targets.forEach(el=>el.classList.add('ep-is-visible'));observer.disconnect();}});
 })();
+
+// A small background-only offset gives depth without changing native scrolling.
+(()=>{
+ const sections=Array.from(document.querySelectorAll('[data-scroll-backdrop]'));
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ if(!sections.length||reduced.matches||!('IntersectionObserver' in window))return;
+ const visible=new Set();
+ let frame=0;
+ const update=()=>{
+  frame=0;
+  visible.forEach(section=>{
+   const rect=section.getBoundingClientRect();
+   const progress=(innerHeight-rect.top)/(innerHeight+rect.height);
+   const offset=Math.max(-32,Math.min(32,(progress-.5)*64));
+   section.querySelector('.ep-scene').style.setProperty('--ep-parallax-y',`${offset.toFixed(2)}px`);
+  });
+ };
+ const schedule=()=>{if(visible.size&&!frame&&!reduced.matches)frame=requestAnimationFrame(update);};
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(({target,isIntersecting})=>{
+   if(isIntersecting){visible.add(target);target.classList.remove('ep-backdrop-pending');}
+   else visible.delete(target);
+  });
+  schedule();
+ },{rootMargin:'100px 0px'});
+ sections.forEach(section=>{
+  if(section.getBoundingClientRect().top>=innerHeight)section.classList.add('ep-backdrop-pending');
+  observer.observe(section);
+ });
+ window.addEventListener('scroll',schedule,{passive:true});
+ window.addEventListener('resize',schedule);
+ reduced.addEventListener('change',()=>{
+  if(!reduced.matches)return;
+  observer.disconnect();
+  cancelAnimationFrame(frame);
+  window.removeEventListener('scroll',schedule);
+  window.removeEventListener('resize',schedule);
+  sections.forEach(section=>{
+   section.classList.remove('ep-backdrop-pending');
+   section.querySelector('.ep-scene').style.removeProperty('--ep-parallax-y');
+  });
+ });
+})();
