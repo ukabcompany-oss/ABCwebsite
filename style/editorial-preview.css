@@ -146,3 +146,16 @@
  .ep-home .ep-feature.ep-scroll-backdrop:after{background:linear-gradient(180deg,#0b1016 35%,transparent 51%)}
 }
 @media(prefers-reduced-motion:reduce){.ep-story-parallax-active .ep-story-heading{opacity:1;transform:none}}
+
+/* Reviews remain image-free; the final invitation has a deeper scroll offset. */
+.ep-home .ep-quote{background:#0b1016;color:var(--ep-cream);padding:100px 0}
+.ep-home .ep-quote .ep-eyebrow,.ep-home .ep-quote .ep-text-link{color:var(--ep-gold)!important}
+.ep-home .ep-quote .ep-text-link{border-color:#e8b67c80}
+.ep-review-grid{display:grid;grid-template-columns:1fr 1fr;gap:65px;margin:35px 0 45px}
+.ep-review-grid figure{margin:0}
+.ep-home .ep-review-grid blockquote{font-size:clamp(1.4rem,2.1vw,2rem);line-height:1.6;margin:0 0 24px}
+.ep-review-grid figcaption{color:var(--ep-gold);font:14px/1.6 var(--ep-sans);letter-spacing:.04em}
+.ep-home .ep-enquire.ep-scroll-backdrop{min-height:620px;display:grid;align-items:center}
+.ep-home .ep-enquire.ep-scroll-backdrop .ep-scene{inset:-80px 0;transform:translate3d(0,calc(var(--ep-parallax-y,0px)*2),0)}
+@media(max-width:767px){.ep-review-grid{grid-template-columns:1fr;gap:45px}.ep-home .ep-quote{padding:70px 0}.ep-home .ep-enquire.ep-scroll-backdrop{min-height:540px}}
+@media(prefers-reduced-motion:reduce){.ep-home .ep-enquire.ep-scroll-backdrop .ep-scene{transform:none}}
