@@ -7,6 +7,8 @@ Repository: ukabcompany-oss/ABCwebsite. Cloudflare Pages project: abcwebsite, co
 The owner can request changes in plain English and attach photos. Handle changes by editing the repository; never put a public, unauthenticated content-editing endpoint on the website.
 
 - Packages: package.html; package summaries and starting prices also appear on index.html. Keep relevant summaries consistent.
+- Intimate weddings: intimate-weddings.html; testimonial.html is a compatibility copy. Keep both in sync. Six supplied photos are in images/intimate-weddings/.
+- Newsletter: homepage #newsletter reuses consent-loaded MailerLite form 6CSMEg. js/newsletter.js improves its labels and adds the brochure link on success; do not replace its provider submission flow.
 - Menu: menu.html. It contains flavour categories, descriptions, and photographs.
 - Photos: images/ and its subfolders. Store new photos here, use descriptive filenames and alt text, and update the relevant HTML references.
 - Package brochure: packages/pdf/Wedding-Package-2025.pdf. Flag when a requested package change also requires a brochure update; do not silently leave conflicting prices.

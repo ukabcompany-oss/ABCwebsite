@@ -1,14 +1,10 @@
 "use strict";
-const toggle=document.querySelector('.ep-menu-toggle');
-const menu=document.querySelector('#ep-nav');
-if(toggle&&menu){
- const closeMenu=()=>{toggle.setAttribute('aria-expanded','false');menu.classList.remove('ep-open');};
- toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));menu.classList.toggle('ep-open',open);});
- document.addEventListener('keydown',event=>{if(event.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true'){closeMenu();toggle.focus();}});
- menu.addEventListener('click',event=>{if(event.target.closest('a'))closeMenu();});
- document.addEventListener('click',event=>{if(!event.target.closest('.ep-header'))closeMenu();});
- document.querySelectorAll('#ep-nav a').forEach(a=>{if(a.pathname.replace(/\.html$/,'').replace(/\/$/,'')===location.pathname.replace(/\.html$/,'').replace(/\/$/,''))a.setAttribute('aria-current','page');});
-}
+// Page names remain visible at every viewport width; no collapsed menu.
+document.querySelectorAll('#ep-nav a').forEach(a=>{
+ const normalize=p=>p.replace(/\.html$/,'').replace(/\/$/,'');
+ const current=location.pathname==='/testimonial'?'/intimate-weddings':location.pathname;
+ if(normalize(a.pathname)===normalize(current))a.setAttribute('aria-current','page');
+});
 function enlargeImage(img) {
   const overlay = document.getElementById("overlay");
   const enlargedContainer = document.getElementById("enlargedContainer");

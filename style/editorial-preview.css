@@ -159,3 +159,52 @@
 .ep-home .ep-enquire.ep-scroll-backdrop .ep-scene{inset:-80px 0;transform:translate3d(0,calc(var(--ep-parallax-y,0px)*2),0)}
 @media(max-width:767px){.ep-review-grid{grid-template-columns:1fr;gap:45px}.ep-home .ep-quote{padding:70px 0}.ep-home .ep-enquire.ep-scroll-backdrop{min-height:540px}}
 @media(prefers-reduced-motion:reduce){.ep-home .ep-enquire.ep-scroll-backdrop .ep-scene{transform:none}}
+
+/* Centre the identity above fully visible, wrapping page links on every page. */
+.ep-header .ep-header-inner{flex-direction:column;align-items:center;gap:18px}
+.ep-header .ep-brand{align-items:center;text-align:center}
+.ep-header .ep-brand strong{font-size:38px;line-height:1.15;letter-spacing:.01em}
+.ep-header .ep-brand small{font-size:9px;letter-spacing:.23em}
+.ep-header #ep-nav{display:flex;position:static;width:100%;max-width:1200px;justify-content:center;flex-wrap:wrap;gap:12px 28px;padding:0;background:transparent;border:0;flex-direction:row;align-items:center}
+.ep-header #ep-nav a{justify-content:center;min-height:44px}
+.ep-header #ep-nav .ep-nav-cta{margin:0}
+/* A restrained newsletter panel, using the existing consent-loaded provider. */
+.ep-newsletter{padding:100px 0;background:var(--ep-panel);border-block:1px solid var(--ep-rule)}
+.ep-newsletter-layout{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center}
+.ep-newsletter h2{margin-bottom:28px}
+.ep-newsletter-form{min-width:0}
+.ep-home .ep-newsletter-privacy{font:13px/1.7 var(--ep-sans);margin:22px 0 8px}
+.ep-newsletter-privacy a{text-decoration:underline;text-underline-offset:3px}
+.ep-newsletter .abc-embed-notice{background:#10151b;color:var(--ep-cream);border-color:var(--ep-rule);text-align:left}
+.ep-home .ep-newsletter .abc-embed-notice p{color:var(--ep-muted)}
+.ep-newsletter .abc-embed-notice button{background:var(--ep-gold);color:#10151b;border-color:var(--ep-gold)}
+#newsletter .ml-form-embedContainer,#newsletter .ml-form-embedWrapper{width:100%!important;max-width:none!important;background:transparent!important}
+#newsletter .ml-form-embedBody,#newsletter .ml-form-successBody{padding:0!important}
+#newsletter .ml-form-embedContent{display:none}
+#newsletter .ml-form-embedContainer .ml-field-group label,#newsletter .ml-form-embedContainer .ml-form-successContent :is(h4,p){color:var(--ep-cream)!important;font-family:var(--ep-sans)!important}
+#newsletter .ml-form-embedContainer .ml-form-fieldRow input{background:#10151b!important;color:var(--ep-cream)!important;border:1px solid #f0dfca66!important;border-radius:3px!important;padding:14px!important;font:16px/1.5 var(--ep-sans)!important}
+#newsletter .ml-form-embedContainer .ml-form-fieldRow input::placeholder{color:var(--ep-muted)!important;opacity:1}
+#newsletter .ml-form-embedContainer .ml-form-embedSubmit button.primary{background:var(--ep-gold)!important;color:#10151b!important;border:1px solid var(--ep-gold)!important;border-radius:30px!important;font:12px/1.5 var(--ep-sans)!important;letter-spacing:.08em!important;min-height:50px;padding:15px 22px!important}
+/* Collection-only cakes: portrait photography, clear package details, no invented prices. */
+.ep-intimate-intro{text-align:center;padding:85px 0 65px}
+.ep-intimate-intro h1{font-size:clamp(3rem,6vw,5.8rem);margin-bottom:25px}
+.ep-intimate-feature{display:grid;grid-template-columns:1fr 1fr;gap:85px;align-items:center}
+.ep-intimate-photo img{width:100%;height:auto;max-height:780px;object-fit:contain}
+.ep-intimate-feature h2{margin-bottom:32px}
+.ep-intimate-details{padding-left:22px;margin:0 0 30px;color:var(--ep-muted)}
+.ep-intimate-details li{padding-left:7px;margin-bottom:15px;font-size:16px;line-height:1.75}
+.ep-intimate-details li::marker{color:var(--ep-gold)}
+.ep-intimate-email{font-size:12px!important;letter-spacing:.03em;text-transform:none;overflow-wrap:anywhere;max-width:100%}
+.ep-intimate-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding-top:85px}
+.ep-intimate-gallery figure{margin:0}
+.ep-intimate-gallery img{width:100%;height:100%;aspect-ratio:2/3;object-fit:cover}
+.ep-intimate-gallery .ep-intimate-wide{grid-column:span 2}
+.ep-intimate-gallery .ep-intimate-wide img{aspect-ratio:4/3}
+.ep-intimate-close{text-align:center;padding:100px 0}
+.ep-intimate-close h2{margin-bottom:35px}
+@media(max-width:1000px){.ep-header #ep-nav{display:flex;position:static;flex-direction:row;padding:0;gap:5px 18px;background:transparent;width:100%}.ep-header #ep-nav a{justify-content:center}.ep-header #ep-nav .ep-nav-cta{margin:0}.ep-newsletter-layout{gap:45px}.ep-intimate-feature{gap:45px}}
+@media(max-width:650px){.ep-header{padding:22px 5% 15px}.ep-header .ep-header-inner{gap:14px}.ep-header .ep-brand strong,.ep-secondary .ep-header .ep-brand strong{font:30px/1.15 var(--ep-serif)}.ep-header #ep-nav{gap:1px 12px}.ep-header #ep-nav a{font-size:11px;letter-spacing:.06em;padding:9px 4px}.ep-header #ep-nav .ep-nav-cta{padding:9px 14px}.ep-newsletter{padding:65px 0}.ep-newsletter-layout,.ep-intimate-feature{grid-template-columns:1fr;gap:35px}.ep-intimate-intro{padding:60px 0 40px}.ep-intimate-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-top:55px}.ep-intimate-gallery .ep-intimate-wide{grid-column:span 2}.ep-intimate-close{padding:65px 0}.ep-intimate-email{font-size:11px!important}}
+
+#newsletter.ep-newsletter .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow input{background:#10151b!important;color:var(--ep-cream)!important;border-color:#f0dfca66!important;font-family:var(--ep-sans)!important}
+#newsletter.ep-newsletter .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedSubmit button.primary{background:var(--ep-gold)!important;color:#10151b!important;border-color:var(--ep-gold)!important}
+#newsletter.ep-newsletter .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow input::placeholder{color:var(--ep-muted)!important}

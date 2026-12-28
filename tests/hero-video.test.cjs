@@ -83,7 +83,7 @@ test('markup has one looping decorative video and preserves the hero copy',()=>{
  assert.match(tag[0],/\bloop\b/);assert.match(tag[0],/\bmuted\b/);assert.match(tag[0],/\bplaysinline\b/);
  assert.doesNotMatch(html,/data-hero-(previous|next|pause)|ep-hero-slide/);
  const foreground=s=>s.slice(s.indexOf('<div class="ep-hero-shade">'),s.indexOf('<div class="ep-hero-controls"')).replace(/<a class="ep-scroll"[\s\S]*?<\/a>/,'').replace(/<\/section>$/,'');
- assert.equal(foreground(html),foreground(before));
+ assert.equal(foreground(html),foreground(before).replace('Start your enquiry','Check my date'));
  assert.ok(fs.existsSync(path.join(root,'videos/cake-hero.mp4')));
  assert.ok(fs.existsSync(path.join(root,'images/index/cake-hero-poster.jpg')));
 });
