@@ -33,7 +33,7 @@ function closeEnlargedImage() {
   document.body.style.overflow = "auto"; // Enable scrolling
 }
 
-// Repeat the silent hero for a total of 20 seconds of playback, with no replay action.
+// Repeat the silent hero continuously while preserving pause and motion preferences.
 (()=>{
  const video=document.querySelector('.ep-hero-video');
  const controls=document.querySelector('.ep-hero-controls');
@@ -41,35 +41,26 @@ function closeEnlargedImage() {
  const button=controls.querySelector('[data-hero-playback]');
  if(!button)return;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- let completed=0,finished=false;
+ let resumeWhenVisible=false;
  video.muted=true;
+ video.loop=true;
  const sync=()=>{
-  controls.hidden=finished||Boolean(video.error);
+  controls.hidden=Boolean(video.error);
   button.textContent=video.paused?'Play animation':'Pause animation';
  };
- const finish=()=>{finished=true;video.pause();sync();};
  const play=()=>{
-  if(video.error||finished)return;
+  if(video.error)return;
   if(!video.getAttribute('src'))video.src=video.dataset.src;
   video.play().catch(sync);
  };
- button.addEventListener('click',()=>{if(video.paused)play();else video.pause();});
+ button.addEventListener('click',()=>{if(video.paused)play();else{resumeWhenVisible=false;video.pause();}});
  ['play','pause'].forEach(event=>video.addEventListener(event,sync));
- video.addEventListener('timeupdate',()=>{
-  if(!finished&&completed+video.currentTime>=20){
-   video.currentTime=Math.max(0,20-completed);
-   finish();
-  }
- });
- video.addEventListener('ended',()=>{
-  if(finished)return;
-  completed+=video.currentTime;
-  if(completed>=20)finish();
-  else{video.currentTime=0;play();}
- });
  video.addEventListener('error',()=>{video.hidden=true;controls.hidden=true;});
- document.addEventListener('visibilitychange',()=>{if(document.hidden)video.pause();});
- reduced.addEventListener('change',()=>{if(reduced.matches)video.pause();});
+ document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){resumeWhenVisible=!video.paused;video.pause();}
+  else if(resumeWhenVisible&&!reduced.matches){resumeWhenVisible=false;play();}
+ });
+ reduced.addEventListener('change',()=>{if(reduced.matches){resumeWhenVisible=false;video.pause();}});
  sync();
  // Reduced-motion/data-saving visitors receive the poster until they choose to play.
  if(!reduced.matches&&!navigator.connection?.saveData&&!document.hidden)play();

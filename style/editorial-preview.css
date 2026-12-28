@@ -118,3 +118,31 @@
 .ep-home .ep-hero .ep-hero-controls button{padding:9px 15px;border:1px solid #f4eade80;border-radius:24px;background:#0b101680;color:var(--ep-cream);font:12px var(--ep-sans);min-height:44px}
 .ep-feature .ep-scene img[src*="packages-gold-wedding"]{object-position:30% 50%}
 @media(max-width:650px){.ep-home .ep-story .ep-scene-portrait img{max-width:100%;opacity:.42}.ep-home .ep-hero .ep-hero-controls{bottom:8px;right:5%}.ep-feature .ep-scene img[src*="packages-gold-wedding"]{object-position:center}}
+
+/* Alternating image and copy panels retain scroll-driven depth. */
+.ep-home .ep-story .ep-story-layout{display:grid;grid-template-columns:1fr 1fr;gap:80px;min-height:560px}
+.ep-home .ep-story-content{grid-column:2}
+.ep-home .ep-story-heading h2{margin-bottom:28px}
+.ep-home .ep-story .ep-scene-portrait{right:50%;justify-content:center}
+.ep-home .ep-story .ep-scene-portrait img{width:100%;max-width:none;object-fit:contain;opacity:.9}
+.ep-home .ep-story:after{background:linear-gradient(90deg,#0b10161a 35%,#0b1016d9 51%,#0b1016 65%)}
+.ep-story-parallax-active .ep-story-layout>.ep-story-content{opacity:1;transform:none}
+.ep-story-parallax-active .ep-story-heading{opacity:var(--ep-story-heading,1);transform:translateY(calc((1 - var(--ep-story-heading,1))*28px))}
+.ep-home .ep-approach .ep-wrap{text-align:center}
+.ep-home .ep-feature.ep-scroll-backdrop{grid-template-columns:1fr 1fr;min-height:800px;background:#0b1016}
+.ep-home .ep-feature.ep-scroll-backdrop>.ep-feature-copy{grid-column:1;grid-row:1;padding:75px 12%;z-index:1}
+.ep-home .ep-feature.ep-scroll-backdrop>.ep-scene{left:50%;padding:0}
+.ep-home .ep-feature.ep-scroll-backdrop .ep-scene img{object-fit:contain;object-position:center;opacity:1;filter:none}
+.ep-home .ep-feature.ep-scroll-backdrop:after{background:linear-gradient(90deg,#0b1016 45%,transparent 57%)}
+@media(max-width:767px){
+ .ep-home .ep-story.ep-backdrop{padding:0 0 65px}
+ .ep-home .ep-story .ep-story-layout{display:block;padding-top:570px;min-height:0}
+ .ep-home .ep-story .ep-scene-portrait{inset:-80px 0 auto;height:640px}
+ .ep-home .ep-story .ep-scene-portrait img{object-fit:contain;opacity:.9}
+ .ep-home .ep-story:after{background:linear-gradient(180deg,transparent 35%,#0b1016 61%)}
+ .ep-home .ep-feature.ep-scroll-backdrop{display:flex;flex-direction:column;min-height:0;padding-bottom:640px}
+ .ep-home .ep-feature.ep-scroll-backdrop>.ep-feature-copy{width:100%;padding:65px 6% 35px}
+ .ep-home .ep-feature.ep-scroll-backdrop>.ep-scene{inset:auto 0 -40px;height:700px}
+ .ep-home .ep-feature.ep-scroll-backdrop:after{background:linear-gradient(180deg,#0b1016 35%,transparent 51%)}
+}
+@media(prefers-reduced-motion:reduce){.ep-story-parallax-active .ep-story-heading{opacity:1;transform:none}}

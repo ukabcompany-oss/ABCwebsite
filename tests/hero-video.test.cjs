@@ -28,19 +28,11 @@ function setup({reduced=false,saveData=false,blocked=false,hidden=false}={}){
  return {video,button,controls,document,preference};
 }
 
-test('repeats short video until 20 seconds then stops without replay',()=>{
- const {video,button,controls}=setup();
- assert.equal(video.plays,1);assert.equal(video.muted,true);
- video.currentTime=18;video.ended=true;video.paused=true;video.dispatchEvent(new Event('ended'));
- assert.equal(video.currentTime,0);assert.equal(video.plays,2);
- video.currentTime=2.2;video.dispatchEvent(new Event('timeupdate'));
- assert.equal(video.currentTime,2);assert.equal(video.paused,true);assert.equal(controls.hidden,true);
- button.dispatchEvent(new Event('click'));assert.equal(video.plays,2);
-});
-
-test('a long video stops at the 20-second limit',()=>{
- const {video,controls}=setup();video.currentTime=20.3;video.dispatchEvent(new Event('timeupdate'));
- assert.equal(video.currentTime,20);assert.equal(video.paused,true);assert.equal(controls.hidden,true);
+test('loops silently without a timed stop',()=>{
+ const {video,controls}=setup();
+ assert.equal(video.plays,1);assert.equal(video.muted,true);assert.equal(video.loop,true);
+ video.currentTime=25;video.dispatchEvent(new Event('timeupdate'));
+ assert.equal(video.paused,false);assert.equal(controls.hidden,false);
 });
 
 test('pause and resume do not rewind the video',()=>{
@@ -73,22 +65,22 @@ test('media failure exposes the fallback poster and disables playback',()=>{
  assert.equal(video.hidden,true);
 });
 
-test('hidden tabs and a new reduced-motion preference pause without restarting',()=>{
+test('hidden tabs resume playback while reduced motion pauses it',()=>{
  const {video,document,preference}=setup();video.currentTime=7;
  document.hidden=true;document.dispatchEvent(new Event('visibilitychange'));
  assert.equal(video.paused,true);
  document.hidden=false;document.dispatchEvent(new Event('visibilitychange'));
- assert.equal(video.plays,1);assert.equal(video.currentTime,7);
+ assert.equal(video.plays,2);assert.equal(video.currentTime,7);
  video.play();preference.matches=true;preference.dispatchEvent(new Event('change'));
  assert.equal(video.paused,true);
 });
 
-test('markup has one non-looping decorative video and leaves hero foreground content unchanged',()=>{
+test('markup has one looping decorative video and preserves the hero copy',()=>{
  const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
  const before=execFileSync('git',['show','c23b22022f655225d5a75d4da6a2d095f1f0c3c0:index.html'],{cwd:root,encoding:'utf8'});
  const tag=html.match(/<video\b[^>]*>/g);
- assert.equal(tag.length,1);assert.doesNotMatch(tag[0],/\s(?:loop|src)(?:\s|=|>)/);
- assert.match(tag[0],/\bmuted\b/);assert.match(tag[0],/\bplaysinline\b/);
+ assert.equal(tag.length,1);assert.doesNotMatch(tag[0],/\ssrc(?:\s|=|>)/);
+ assert.match(tag[0],/\bloop\b/);assert.match(tag[0],/\bmuted\b/);assert.match(tag[0],/\bplaysinline\b/);
  assert.doesNotMatch(html,/data-hero-(previous|next|pause)|ep-hero-slide/);
  const foreground=s=>s.slice(s.indexOf('<div class="ep-hero-shade">'),s.indexOf('<div class="ep-hero-controls"')).replace(/<a class="ep-scroll"[\s\S]*?<\/a>/,'').replace(/<\/section>$/,'');
  assert.equal(foreground(html),foreground(before));
