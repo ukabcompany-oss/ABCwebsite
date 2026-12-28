@@ -1,6 +1,10 @@
 # Celebration / General Enquiry — Tally form specification
 
-Create a new form; preserve wedding form mO4r4g unchanged.
+Published Tally form: https://tally.so/r/OQLXlp
+Editor: https://tally.so/forms/OQLXlp
+Workspace: My workspace
+
+Wedding form mO4r4g remains unchanged.
 
 Title: Celebration / General Enquiry
 Intro: Tell Janu about your celebration and the cake you have in mind.
@@ -22,4 +26,4 @@ Submit label: Send enquiry
 Privacy note: Your details are used to respond to your enquiry. Link /privacy-policy on the website.
 Thank-you text: Thank you for your enquiry. Janu will be in touch using the contact details you provided.
 
-Style: Royal icing ivory #F7F3EC form background; midnight indigo #1E1E4B text; antique champagne #B59A6A accents. Use the existing consent-managed Tally embed on general-enquiry.html once the form is published.
+Style: Royal icing ivory #F7F3EC form background; midnight indigo #1E1E4B text; antique champagne #B59A6A accents. Uses the existing consent-managed Tally embed on general-enquiry.html.
