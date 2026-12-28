@@ -17,12 +17,9 @@
 .ep-home .ep-hero .ep-hero-sub{color:#fff4e7}
 .ep-secondary .abc-embed-notice p,.ep-secondary .abc-cookie-declaration p,.ep-secondary .abc-cookie-declaration li,#abc-consent p{color:#29232a}
 .ep-arrow{vertical-align:middle;flex:0 0 16px;display:inline-block}
-.ep-hero-slides{position:absolute;inset:0;z-index:-3;background:#10151b}
-.ep-hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease-in-out}
-.ep-hero-slide.is-current{opacity:1}
-.ep-hero-slide .ep-hero-photo{z-index:auto;object-position:center 48%}
-.ep-hero-slide .ep-hero-photo-floral{object-position:center 45%}
-.ep-hero-slide .ep-hero-photo-white{object-position:center 42%}
+.ep-hero-media{position:absolute;inset:0;z-index:0;background:#10151b}
+.ep-hero-media img,.ep-hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 46%}
+.ep-hero-video[hidden]{display:none}
 .ep-hero-shade{background:linear-gradient(90deg,#080d14b8,#080d1494 50%,#080d14b8),linear-gradient(0deg,#10151be0,transparent 55%)}
 .ep-hero-controls{position:absolute;right:5%;bottom:22px;display:flex;align-items:center;gap:8px;color:#fff4e7;font:11px/1.4 var(--ep-sans)}
 .ep-hero-controls[hidden]{display:none}
@@ -31,9 +28,8 @@
 .ep-hero-controls span{min-width:35px;font-variant-numeric:tabular-nums}
 .ep-scroll{left:5%;right:auto;font-size:9px;gap:14px}
 @media(max-width:650px){.ep-hero{min-height:730px}.ep-hero-copy{padding-bottom:90px}.ep-scroll{display:none}.ep-hero-controls{left:12px;right:12px;justify-content:center;bottom:20px;gap:6px}.ep-hero-controls button{padding:10px 11px;font-size:10px}.ep-hero-controls span{min-width:30px}}
-@media(prefers-reduced-motion:reduce){.ep-hero-slide{transition:none}}
-/* Explicit layers keep crossfading images above the hero base colour. */
-.ep-hero-slides{z-index:0}.ep-hero-shade{z-index:1}.ep-hero-copy{position:relative;z-index:2}.ep-hero-controls{z-index:3}.ep-scroll{z-index:3;bottom:85px}
+/* Keep the video below the existing shade and foreground content. */
+.ep-hero-shade{z-index:1}.ep-hero-copy{position:relative;z-index:2}.ep-hero-controls{z-index:3}.ep-scroll{z-index:3;bottom:85px}
 @media(max-width:650px){.ep-hero-controls{bottom:82px}}
 /* Override legacy page colours so content remains legible on dark surfaces. */
 .ep-secondary .main-div :is(h1,h2,h3,h4,.q-title){color:var(--ep-cream)!important}
@@ -70,7 +66,7 @@
 .ep-home .ep-story-copy p,.ep-home .ep-feature p,.ep-home .ep-cake-card p,.ep-home .ep-process-grid p{font-size:16px;line-height:1.75}
 .ep-secondary .main-div p,.ep-secondary .menu-txt ul li{font-size:16px;line-height:1.7}
 .ep-home .ep-hero-controls{position:relative;inset:auto;width:100%;padding:14px 6%;margin:0;justify-content:flex-end;background:#0b1016;border-bottom:1px solid var(--ep-rule);min-height:72px;z-index:2}
-.ep-home .ep-hero-controls[hidden]{display:none}.ep-hero-slide .ep-hero-photo{object-position:center 46%}
+.ep-home .ep-hero-controls[hidden]{display:none}
 @media(max-width:1000px){.ep-header #ep-nav a{font-size:14px}}
 @media(max-width:650px){
  .ep-home .ep-hero{height:auto;min-height:570px;max-height:none;padding:62px 0 54px}

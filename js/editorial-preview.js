@@ -33,44 +33,38 @@ function closeEnlargedImage() {
   document.body.style.overflow = "auto"; // Enable scrolling
 }
 
-// A local, accessible crossfade. No vendor scripts or new cookies.
+// Play the silent hero once; native video retains its final frame.
 (()=>{
- const hero=document.querySelector('.ep-hero');
- if(!hero)return;
- const slides=Array.from(hero.querySelectorAll('.ep-hero-slide'));
+ const video=document.querySelector('.ep-hero-video');
  const controls=document.querySelector('.ep-hero-controls');
- if(slides.length<2||!controls)return;
- const previous=controls.querySelector('[data-hero-previous]');
- const next=controls.querySelector('[data-hero-next]');
- const pause=controls.querySelector('[data-hero-pause]');
- const status=controls.querySelector('[data-hero-status]');
+ if(!video||!controls)return;
+ const button=controls.querySelector('[data-hero-playback]');
+ if(!button)return;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- let current=0,paused=reduced.matches,hovered=false,timer=null;
+ video.muted=true;
  const sync=()=>{
-  clearInterval(timer);timer=null;
-  pause.textContent=paused?'Play slideshow':'Pause slideshow';
-  if(!paused&&!hovered&&!hero.contains(document.activeElement)&&!controls.contains(document.activeElement)&&!document.hidden){
-   timer=setInterval(()=>show(current+1,false),6500);
-  }
+  if(video.error)return;
+  button.textContent=video.ended?'Replay video':video.paused?'Play video':'Pause video';
  };
- const show=(index,manual)=>{
-  current=(index+slides.length)%slides.length;
-  slides.forEach((slide,i)=>{slide.classList.toggle('is-current',i===current);slide.setAttribute('aria-hidden',String(i!==current));});
-  status.setAttribute('aria-live',manual?'polite':'off');
-  status.textContent=`${current+1} / ${slides.length}`;
+ const play=()=>{
+  if(video.error)return;
+  if(!video.getAttribute('src'))video.src=video.dataset.src;
+  if(video.ended)video.currentTime=0;
+  video.play().catch(sync);
  };
- previous.addEventListener('click',()=>{paused=true;show(current-1,true);sync();});
- next.addEventListener('click',()=>{paused=true;show(current+1,true);sync();});
- pause.addEventListener('click',()=>{paused=!paused;sync();});
- hero.addEventListener('mouseenter',()=>{hovered=true;sync();});
- hero.addEventListener('mouseleave',()=>{hovered=false;sync();});
- hero.addEventListener('focusin',sync);
- controls.addEventListener('focusin',sync);
- controls.addEventListener('focusout',()=>setTimeout(sync,0));
- hero.addEventListener('focusout',()=>setTimeout(sync,0));
- document.addEventListener('visibilitychange',sync);
- reduced.addEventListener('change',()=>{if(reduced.matches)paused=true;sync();});
- controls.hidden=false;sync();
+ button.addEventListener('click',()=>{if(video.paused||video.ended)play();else video.pause();});
+ ['play','pause','ended'].forEach(event=>video.addEventListener(event,sync));
+ video.addEventListener('error',()=>{
+  video.hidden=true;
+  button.textContent='Video unavailable';
+  button.disabled=true;
+ });
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)video.pause();});
+ reduced.addEventListener('change',()=>{if(reduced.matches)video.pause();});
+ controls.hidden=false;
+ sync();
+ // Delay the source itself so reduced-motion/data-saving visitors only load the poster.
+ if(!reduced.matches&&!navigator.connection?.saveData&&!document.hidden)play();
 })();
 
 // Native scrolling is preserved. Only reveal nearby sections; never trap scrolling.
