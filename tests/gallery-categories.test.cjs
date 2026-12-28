@@ -26,6 +26,7 @@ test('gallery defaults to weddings and follows category links and browser histor
 
 test('uploaded wedding photographs are displayed in the supplied order', () => {
   const html=fs.readFileSync('gallery.html','utf8');
+  assert.match(html, /class="ep-gallery-categories"/);
   const section=html.split('id="wedding-cakes"')[1].split('</section>')[0];
   const photos=[...section.matchAll(/<img src="\/images\/gallery\/weddings\/([^".]+)\.webp"/g)].map(m=>m[1]);
   assert.deepEqual(photos,['froyleparkstyledwedding-212-1','e01a3129-1','shoot-595','cake-2','cake-1','img-3718-1','8i6a7617','ruizrocksweddings-rownhhams-house-00049','w1-5125','shoot-569-1','reception6','nk-photography-art-deco-goth-25','botanical-celebration-cake-on-wooden-stool','elegant-goddards-wedding-cake','elegant-mint-and-gold-cascading-wedding-cake','sculptural-crimson-petal-cake','elegant-gold-and-green-flower-cake-1','elegant-gold-and-rose-wedding-cake-1','pastel-ruffled-rose-tier-cake-1']);
