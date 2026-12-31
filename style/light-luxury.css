@@ -1,0 +1,129 @@
+/* Brand palette: Antique Champagne, Royal Icing Ivory and Midnight Indigo. */
+:root{
+ color-scheme:light;
+ /* Visual balance: 60% ivory, 25% midnight typography, 10% action/block colour,
+    5% champagne rules. Weddings use ivory/midnight/champagne only.
+    Sea mist is reserved for occasional celebrations surfaces. */
+ --brand-midnight:#1E1E4B;
+ --brand-lagoon:#0E4C5C;
+ --brand-ivory:#F7F3EC;
+ --brand-champagne:#B59A6A;
+ --brand-sea-mist:#C5D9DF;
+ --brand-signature:#404098;
+ --ep-ink:#F7F3EC;
+ --ep-panel:#F7F3EC;
+ --ep-cream:#1E1E4B;
+ --ep-muted:#1E1E4B;
+ --ep-gold:#B59A6A;
+ --ep-rule:#B59A6A;
+ --lux-paper:#F7F3EC;
+ --lux-champagne:#B59A6A;
+}
+body.ep-home,body.ep-secondary{background:var(--ep-ink);color:var(--ep-cream)}
+::selection{background:#B59A6A;color:#1E1E4B}
+.ep-preview{background:#F7F3EC;color:#1E1E4B}
+.ep-header{background:var(--lux-paper);color:var(--ep-cream);border-color:var(--ep-rule)}
+.ep-brand,.ep-secondary .ep-header .ep-brand *,.ep-secondary .ep-footer .ep-brand *{color:var(--ep-cream)!important}
+.ep-header #ep-nav{background:var(--lux-paper)}
+.ep-header #ep-nav a{color:var(--ep-cream)}
+.ep-header #ep-nav a:hover,.ep-header #ep-nav a[aria-current=page]{color:var(--ep-gold);text-decoration:underline;text-underline-offset:6px}
+.ep-header #ep-nav .ep-nav-cta{color:var(--ep-gold);border-color:#B59A6A}
+.ep-header .ep-menu-toggle{color:var(--ep-cream);border-color:#B59A6A}
+.ep-home main :is(h1,h2,h3),.ep-home main :is(h1,h2,h3) em{color:var(--ep-cream)}
+.ep-home main :is(h2,h3) em{color:var(--ep-gold)}
+.ep-home main p:not(.ep-eyebrow):not(.ep-card-number),.ep-home .ep-backdrop p:not(.ep-eyebrow){color:var(--ep-muted)}
+.ep-home .ep-eyebrow,.ep-home .ep-backdrop .ep-eyebrow{color:var(--ep-gold)}
+.ep-button,.ep-secondary .main-div :is(.primary-btn,.contact-btn){background:var(--lux-champagne);color:#1E1E4B!important;border-color:#B59A6A;box-shadow:0 3px 12px #1E1E4B0a}
+.ep-button:hover,.ep-secondary .main-div :is(.primary-btn,.contact-btn):hover{background:#B59A6A;border-color:#B59A6A}
+.ep-button.ep-outline{background:#F7F3ECb8;color:#1E1E4B!important;border-color:#B59A6A}
+.ep-button.ep-outline:hover{background:var(--lux-paper)}
+.ep-text-link,.ep-home .ep-quote .ep-text-link{color:var(--ep-gold)!important;border-color:#B59A6A}
+.ep-text-link:hover,.ep-home .ep-quote .ep-text-link:hover{color:#1E1E4B!important;border-color:#1E1E4B}
+.ep-skip{background:#1E1E4B;color:#F7F3EC!important}
+.ep-home :focus-visible,.ep-secondary :focus-visible{outline-color:#1E1E4B}
+/* A translucent ivory veil keeps the existing moving hero legible and luminous. */
+.ep-hero-media{background:#F7F3EC}
+.ep-hero-shade{background:linear-gradient(90deg,#F7F3ECd9,#F7F3ECb8 50%,#F7F3ECd9),linear-gradient(0deg,#F7F3ECc7,transparent 55%)}
+.ep-home .ep-hero h1{text-shadow:none;color:#1E1E4B}
+.ep-home .ep-hero h1 em{color:#1E1E4B}
+.ep-home .ep-hero .ep-hero-sub{color:#1E1E4B}
+.ep-home .ep-hero .ep-hero-controls button{background:#F7F3ECd9;color:#1E1E4B;border-color:#B59A6A}
+.ep-home .ep-hero .ep-hero-controls button:hover{background:#B59A6A;color:#1E1E4B}
+.ep-backdrop,.ep-home .ep-feature.ep-scroll-backdrop{background:var(--ep-ink)}
+.ep-home .ep-story:after{background:linear-gradient(90deg,#F7F3EC00 35%,#F7F3ECd9 51%,#F7F3EC 65%)}
+.ep-home .ep-feature.ep-scroll-backdrop:after{background:linear-gradient(90deg,#F7F3EC 45%,#F7F3EC00 57%)}
+.ep-home .ep-story .ep-scene-portrait img{opacity:1;filter:none}
+.ep-approach{background:var(--ep-panel);border-color:var(--ep-rule)}
+.ep-process-grid article{border-color:var(--ep-rule)}
+.ep-home .ep-quote{background:#F7F3EC;color:var(--ep-cream);border-color:var(--ep-rule)}
+.ep-home .ep-quote .ep-eyebrow,.ep-review-grid figcaption{color:var(--ep-gold)!important}
+.ep-home .ep-enquire.ep-scroll-backdrop{background:#F7F3EC}
+.ep-home .ep-enquire.ep-scroll-backdrop:after{background:linear-gradient(180deg,#F7F3ECd9,#F7F3ECe8)}
+.ep-home .ep-enquire.ep-scroll-backdrop .ep-scene img{opacity:.8;filter:saturate(.8)}
+.ep-footer{background:#F7F3EC;color:var(--ep-muted);border-color:var(--ep-rule)}
+.ep-footer p{color:var(--ep-muted)}
+.ep-footer a:hover{color:#1E1E4B}
+.ep-footer-bottom{border-color:#B59A6A}
+/* Secondary pages inherit the same palette, including legacy controls and cards. */
+.ep-secondary .main-div :is(h1,h2,h3,h4,.q-title){color:var(--ep-cream)!important}
+.ep-secondary .main-div :is(p,li,b,em,small,.column span,.testimonial-txt span,.contact-section span){color:var(--ep-muted)!important}
+.ep-secondary :is(.topblock,.tm-outline,.notice,.testimonial-txt){background:var(--lux-paper);color:var(--ep-muted);border-color:var(--ep-rule)}
+.ep-secondary .main-div :is(.secondary-btn,.outline-btn){background:transparent;color:#1E1E4B!important;border-color:#B59A6A}
+.ep-secondary .main-div :is(.secondary-btn,.outline-btn):hover{background:#F7F3EC;color:#1E1E4B!important}
+.ep-secondary :is(.con-link,.pc-color),.ep-secondary main a,.ep-secondary .package-section a,.ep-secondary .menu_sec a{color:#1E1E4B}
+.ep-secondary .main-div :is(.abc-embed-notice,.abc-cookie-declaration){background:#F7F3EC;border-color:#B59A6A}
+.ep-secondary .main-div :is(.abc-embed-notice,.abc-cookie-declaration) :is(p,li,b,em,small,h1,h2,h3,h4){color:#1E1E4B!important}
+.ep-secondary :is(input,textarea,select){color:#1E1E4B;background:#F7F3EC;border-color:#B59A6A}
+@media(max-width:1000px){.ep-header #ep-nav{background:var(--lux-paper)}}
+@media(max-width:767px){
+ .ep-home .ep-story:after{background:linear-gradient(180deg,#F7F3EC00 35%,#F7F3EC 61%)}
+ .ep-home .ep-feature.ep-scroll-backdrop:after{background:linear-gradient(180deg,#F7F3EC 35%,#F7F3EC00 51%)}
+ .ep-hero-shade{background:#F7F3ECd1}
+}
+
+/* Champagne is decorative on ivory; indigo carries readable text. */
+.ep-home .ep-eyebrow,.ep-home .ep-backdrop .ep-eyebrow,.ep-home .ep-quote .ep-eyebrow,.ep-review-grid figcaption,
+.ep-home main :is(h2,h3) em,.ep-header #ep-nav a:hover,.ep-header #ep-nav a[aria-current=page],
+.ep-header #ep-nav .ep-nav-cta,.ep-text-link,.ep-home .ep-quote .ep-text-link{color:#1E1E4B!important}
+.ep-header #ep-nav a[aria-current=page]{text-decoration-color:#B59A6A}
+.ep-header #ep-nav .ep-nav-cta{background:#B59A6A;border-color:#B59A6A}
+.ep-approach,.ep-home .ep-quote{background:linear-gradient(#B59A6A14,#B59A6A14),#F7F3EC}
+.ep-preview{background:#1E1E4B;color:#F7F3EC}
+.ep-process-grid article>span{color:#1E1E4B}
+.ep-button:hover,.ep-secondary .main-div :is(.primary-btn,.contact-btn):hover{background:#1E1E4B;color:#F7F3EC!important;border-color:#1E1E4B}
+.ep-button.ep-outline:hover{background:#1E1E4B;color:#F7F3EC!important}
+.ep-footer{background:#1E1E4B;color:#F7F3EC;border-top:1px solid #B59A6A}
+.ep-footer p,.ep-footer .ep-brand,.ep-secondary .ep-footer .ep-brand *{color:#F7F3EC!important}
+.ep-footer a:hover{color:#B59A6A}
+.ep-footer-bottom{border-color:#B59A6A80}
+/* Consent controls share the palette without changing consent behaviour. */
+body #abc-consent,body #abc-consent :is(p,h2,label,.abc-cookie-description,.abc-cookie-brand,.abc-cookie-always),
+body .abc-embed-notice,body .abc-embed-notice p{color:#1E1E4B}
+body #abc-consent :is(.abc-cookie-banner,.abc-cookie-dialog),body .abc-embed-notice{background:#F7F3EC;border-color:#B59A6A}
+body #abc-consent :is(button,a),body .abc-embed-notice :is(button,a){color:#1E1E4B;border-color:#B59A6A}
+body #abc-consent button,body .abc-embed-notice button{background:#F7F3EC}
+body #abc-consent button:hover,body .abc-embed-notice button:hover{background:#B59A6A;color:#1E1E4B}
+body #abc-consent input{accent-color:#1E1E4B}
+body #abc-consent .abc-cookie-category{border-color:#B59A6A80}
+
+.ep-secondary .main-div .pc-color{color:#1E1E4B!important}
+
+/* Brand proportions: airy ivory surfaces, indigo actions, restrained champagne. */
+:root{--lux-champagne:var(--brand-champagne);--lux-action:var(--brand-midnight)}
+.ep-button,.ep-secondary .main-div :is(.primary-btn,.contact-btn){background:var(--lux-action);color:var(--brand-ivory)!important;border-color:var(--lux-action);box-shadow:none}
+.ep-header #ep-nav a.ep-nav-cta{background:var(--lux-action);color:var(--brand-ivory)!important;border-color:var(--lux-action)}
+.ep-button:hover,.ep-secondary .main-div :is(.primary-btn,.contact-btn):hover,.ep-header #ep-nav a.ep-nav-cta:hover{background:var(--brand-ivory);color:var(--brand-midnight)!important;border-color:var(--brand-midnight)}
+.ep-button.ep-outline{background:var(--brand-ivory);color:var(--brand-midnight)!important;border-color:var(--brand-midnight)}
+.ep-button.ep-outline:hover{background:var(--brand-midnight);color:var(--brand-ivory)!important}
+.ep-home .ep-quote,.ep-footer,.ep-preview{background:var(--brand-ivory);color:var(--brand-midnight)}
+.ep-footer p,.ep-footer .ep-brand,.ep-secondary .ep-footer .ep-brand *{color:var(--brand-midnight)!important}
+.ep-footer a:hover{color:var(--brand-midnight);text-decoration:underline;text-decoration-color:var(--brand-champagne);text-underline-offset:5px}
+.ep-preview{border-bottom:1px solid var(--brand-champagne)}
+.ep-home .ep-approach{background:var(--brand-midnight);color:var(--brand-ivory);border-color:var(--brand-champagne)}
+.ep-home .ep-approach .ep-eyebrow{color:var(--brand-ivory)!important}
+.ep-home .ep-approach-enquire{background:var(--brand-ivory);color:var(--brand-midnight)!important;border-color:var(--brand-ivory)}
+.ep-home .ep-approach-enquire:hover{background:var(--brand-midnight);color:var(--brand-ivory)!important;border-color:var(--brand-ivory)}
+.ep-home .ep-hero .ep-hero-controls button:hover,body #abc-consent button:hover,body .abc-embed-notice button:hover{background:var(--brand-midnight);color:var(--brand-ivory);border-color:var(--brand-midnight)}
+.ep-review-grid figure{border-top:1px solid var(--brand-champagne);padding-top:24px}
+.ep-secondary :is(.topblock,.tm-outline,.testimonial-txt){border-color:var(--brand-champagne)}
+.ep-process-grid article,.ep-footer-bottom,.ep-text-link{border-color:var(--brand-champagne)}
